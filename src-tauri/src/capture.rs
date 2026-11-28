@@ -86,7 +86,7 @@ fn hex(p: [u8; 4]) -> String {
 // ---------- Colour picker ----------
 
 const GRID: i32 = 11;
-const LOUPE: (f64, f64) = (168.0, 200.0);
+const LOUPE: (f64, f64) = (168.0, 240.0);
 const RECENT_KEY: &str = "colors.recent";
 const RECENT_MAX: usize = 12;
 
@@ -299,6 +299,8 @@ pub async fn snip_finish(app: AppHandle, x: f64, y: f64, width: f64, height: f64
     if w < 4 || h < 4 {
         return Err(AppError::invalid("Drag across the text or QR code you want to capture."));
     }
+    // The overlay is already hidden, so failures must surface as a toast to be seen.
+    let toast_app = app.clone();
     blocking(move || {
         // Let DWM drop the overlay from the screen before reading pixels.
         std::thread::sleep(Duration::from_millis(120));
@@ -325,6 +327,7 @@ pub async fn snip_finish(app: AppHandle, x: f64, y: f64, width: f64, height: f64
         Ok(result)
     })
     .await
+    .inspect_err(|e| tray::toast(&toast_app, e.to_string()))
 }
 
 fn decode_qr(img: &RgbaImage) -> Vec<String> {

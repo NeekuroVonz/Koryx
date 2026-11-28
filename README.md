@@ -16,8 +16,8 @@ A lightweight Windows 11 system-tray utility suite built with Tauri v2 and Rust,
 |---|---|
 | 1. Scaffolding and config | done |
 | 2. Rust backend (`src-tauri/src/`) | done; type-checks for `x86_64-pc-windows-msvc` |
-| 3. Fluent popover UI (`src/`) | not started; `src/` is still the create-tauri-app template |
-| 4. MSIX packaging | not started |
+| 3. Fluent popover UI (`src/`) | done; checked in the browser against a mock backend |
+| 4. MSIX packaging (`packaging/msix/`) | done; see [packaging/msix/README.md](packaging/msix/README.md) |
 
 ## Build (Windows only)
 
@@ -29,11 +29,13 @@ npm run tauri dev
 npm run tauri build
 ```
 
-The crate stops with `compile_error!` on any OS other than Windows.
+The crate stops with `compile_error!` on any OS other than Windows. On macOS or Linux, `npm run dev` still runs the UI in a browser against an in-memory mock (`src/lib/mock.ts`).
+
+Store package: `.\packaging\msix\build-msix.ps1`.
 
 ## Microsoft Store identity
 
-These values go into `AppxManifest.xml` in Phase 4:
+`packaging/msix/build-msix.ps1` uses these by default:
 
 | Field | Value |
 |---|---|
@@ -56,7 +58,7 @@ These values go into `AppxManifest.xml` in Phase 4:
 | `capture.rs` | Screen capture, color picker hooks and loupe, snip overlay, OCR, QR |
 | `monitor.rs` | `sysinfo` telemetry every 2 s |
 
-### Frontend contract (for Phase 3)
+### Frontend contract
 
 Window routes: `index.html` (popover), `#/snip`, `#/picker`, `#/toast`. The first toast message is set in `window.__KORYX_TOAST__`.
 
