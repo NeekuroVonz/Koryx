@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Koryx windows: the tray popover plus the snip overlay, colour loupe and toast that Rust creates on demand. Hotkeys, autostart, clipboard and Win32 calls all live in Rust commands.",
+  "windows": ["main", "overlay", "picker", "toast"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-hide",
+    "opener:allow-open-url"
+  ]
+}
