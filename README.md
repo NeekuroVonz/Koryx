@@ -15,9 +15,9 @@ A lightweight Windows 11 system-tray utility suite built with Tauri v2 and Rust,
 | Phase | State |
 |---|---|
 | 1. Scaffolding and config | done |
-| 2. Rust backend (`src-tauri/src/`) | done; type-checks for `x86_64-pc-windows-msvc` |
-| 3. Fluent popover UI (`src/`) | done; checked in the browser against a mock backend |
-| 4. MSIX packaging (`packaging/msix/`) | done; see [packaging/msix/README.md](packaging/msix/README.md) |
+| 2. Rust backend (`src-tauri/src/`) | done; `cargo test` passes on Windows 11 ARM64 |
+| 3. Fluent popover UI (`src/`) | done; tested in the installed app on Windows 11 |
+| 4. MSIX packaging (`packaging/msix/`) | done; ARM64 package built, installed and tested on Windows 11. See [packaging/msix/README.md](packaging/msix/README.md) |
 
 ## Build (Windows only)
 

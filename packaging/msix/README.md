@@ -10,6 +10,7 @@ Tauri bundles MSI/NSIS, not MSIX. So the Store package is built here from the pl
 | `build-msix.ps1` | Build, stage, generate icon variants, `makepri`, `makeappx`, size check, optional self-sign |
 | `validate-msix.ps1` | Runs the Windows App Certification Kit (the Store's automated checks) |
 | `store-listing.md` | Text to paste into Partner Center |
+| `store-screenshots/` | Store screenshots captured from the installed MSIX on Windows 11 ARM64 (2560×1440, one 1920×1080) |
 | `../../PRIVACY.md` | Privacy policy (host it and put its URL in Partner Center) |
 
 Package identity (defaults in `build-msix.ps1`):
@@ -34,7 +35,7 @@ Clone the repo on Windows and run `npm ci` there. Don't copy `node_modules` over
 
 ## Logo and icons
 
-`app-icon.svg` in the repo root is a placeholder. To use a final logo, save it as a 1024×1024 PNG with a transparent background at `app-icon.png`, then run:
+`app-icon.png` (1024×1024, transparent) in the repo root is the source logo. After changing it, run:
 
 ```powershell
 npx tauri icon app-icon.png
@@ -70,6 +71,12 @@ Options:
 - `-MaxSizeMB 12` is the budget; the build fails above it.
 - The version comes from `src-tauri/tauri.conf.json`, with `.0` appended (Store rule).
 
+## Verified so far (Windows 11 24H2 ARM64 VM, Nov 2026)
+
+- `cargo test`: 5 passed. The release build and the ARM64 MSIX (2.81 MB) build, sign and install.
+- Working live: tray popover anchored above the tray, all four tabs, clipboard history (text, files, image thumbnail), Alt+O snip with OCR copying the text, Alt+C picker with magnifier copying HEX, Alt+T pin and unpin with toast, window list with real icons, live Stats.
+- Not covered in the VM: DDC/CI brightness (no physical monitor), per-app volume with real apps (only System sounds), Start with Windows across a reboot, WACK (App Certification Kit isn't installed there).
+
 ## Validate
 
 ```powershell
@@ -95,6 +102,6 @@ Manual checks after `Add-AppxPackage`:
 2. Pricing and availability, Properties (category: **Utilities & tools**) and Age ratings questionnaire.
 3. Host `PRIVACY.md` publicly (for example the GitHub file URL) and enter it as the privacy policy URL. It's required because Koryx stores clipboard content.
 4. Packages: upload `Koryx_<version>_x64.msix` and `Koryx_<version>_arm64.msix` from `target-msix\`.
-5. Store listings: paste from `store-listing.md` and add at least one 1366×768 or larger screenshot.
+5. Store listings: paste from `store-listing.md` and upload the images in `store-screenshots/` in numbered order.
 6. When asked about the `runFullTrust` restricted capability, paste the justification from `store-listing.md`.
 7. Each later release: bump `version` in `src-tauri/tauri.conf.json` (the Store rejects a repeated version), rebuild both architectures, start a new submission.

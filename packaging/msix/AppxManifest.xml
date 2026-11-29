@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Koryx MSIX manifest template. build-msix.ps1 fills the {{TOKENS}}; its defaults are the
+  Koryx MSIX manifest template. build-msix.ps1 fills the placeholder tokens; its defaults are the
   Partner Center identity (Nivyza.Koryx).
 -->
 <Package

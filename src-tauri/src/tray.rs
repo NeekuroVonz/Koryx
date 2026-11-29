@@ -17,7 +17,7 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Dwm::{
     DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmSetWindowAttribute,
 };
-use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, SW_SHOWNOACTIVATE, ShowWindow};
+use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, SW_HIDE, SW_SHOWNOACTIVATE, ShowWindow};
 
 pub const TRAY_ID: &str = "koryx";
 const POPOVER: &str = "main";
@@ -270,6 +270,15 @@ pub fn show_no_activate(win: &WebviewWindow) -> AppResult<()> {
     Ok(())
 }
 
+/// Counterpart of `show_no_activate`: Tauri's `hide()` is a no-op for a window it never saw shown.
+pub fn hide_raw(win: &WebviewWindow) {
+    if let Ok(hwnd) = hwnd(win) {
+        unsafe {
+            let _ = ShowWindow(hwnd, SW_HIDE);
+        }
+    }
+}
+
 /// Tauri links its own `windows` crate version; the HWND pointer is the same.
 pub fn hwnd(win: &WebviewWindow) -> AppResult<HWND> {
     Ok(HWND(win.hwnd()?.0 as *mut c_void))
@@ -302,7 +311,7 @@ pub fn toast(app: &AppHandle, message: impl Into<String>) {
         // Only the latest toast hides the window.
         if TOAST_GEN.load(Ordering::SeqCst) == generation {
             if let Some(win) = app.get_webview_window("toast") {
-                let _ = win.hide();
+                hide_raw(&win);
             }
         }
     });

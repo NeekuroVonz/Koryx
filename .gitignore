@@ -26,3 +26,4 @@ dist-ssr
 # Local tooling
 .claude/
 target-msix/
+.vm-*

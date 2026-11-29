@@ -104,7 +104,7 @@ pub fn start_picker(app: &AppHandle) {
         let result = pick(&app);
         PICKING.store(false, Ordering::SeqCst);
         if let Some(loupe) = app.get_webview_window("picker") {
-            let _ = loupe.hide();
+            tray::hide_raw(&loupe);
         }
         match result.and_then(|c| match c {
             Some(color) => write_text(&app, &color.hex).map(|_| Some(color)),
