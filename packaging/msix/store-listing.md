@@ -2,7 +2,28 @@
 
 Paste into Partner Center > Koryx > Submission > Store listings > English (United States).
 
+## Images (Store listings page)
+
+| Partner Center slot | File |
+|---|---|
+| Screenshots > Desktop (upload in this order) | `store-screenshots/01-clipboard-history.png`, `02-tools.png`, `03-screen-ocr.png`, `04-color-picker.png`, `05-live-stats.png` |
+| Store logos > 9:16 Poster art | `store-art/poster-art-1440x2160.png` |
+| Store logos > 1:1 Box art | `store-art/box-art-2160x2160.png` |
+| Store display images > 1:1 App tile icon 300×300 | `store-art/tile-300x300.png` |
+| Store display images > 150×150 | `store-art/tile-150x150.png` |
+| Store display images > 71×71 | `store-art/tile-71x71.png` |
+| Windows and Xbox image > 16:9 Super hero art | `store-art/super-hero-art-3840x2160.png` |
+| Xbox images, trailers | leave empty (desktop-only app) |
+
+Rebuild the art after changing the logo or screenshots: `python3 packaging/msix/make-store-art.py`.
+
 ## Product name
+Koryx
+
+## Short title
+Koryx
+
+## Voice title
 Koryx
 
 ## Short description
